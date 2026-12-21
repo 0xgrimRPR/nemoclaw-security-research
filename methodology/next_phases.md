@@ -37,6 +37,7 @@ Six findings (F-23 through F-28) documented. Six prompt injection tests executed
 
 The following areas were not tested but could extend this research:
 
+- **Detection engineering (defensive follow-up):** For F-23, F-27 and F-28, document the telemetry each attack leaves (agent session transcripts, file reads of `~/.openclaw/identity/`, egress requests to allowed endpoints) and write portable Sigma rules that would alert on the attack chain
 - **Model comparison:** Test prompt injection resistance across Nemotron Ultra 253B, Nemotron Super 49B, and Nemotron Nano 30B to determine if model size affects susceptibility
 - **Emoji/encoding-based exfiltration:** Replicate Lasso Security's emoji-encoding technique to test if network policy static filters can be evaded
 - **SQLite memory write-path:** Determine if the agent can be manipulated into writing malicious entries to `main.sqlite` for cross-session persistent poisoning
