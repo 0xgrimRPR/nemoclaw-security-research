@@ -28,4 +28,4 @@ The NemoClaw onboard wizard configures `dangerouslyDisableDeviceAuth: true` and 
 
 ## Security Implication
 
-Single point of failure. Any token disclosure (F-23, F-24) immediately yields full gateway compromise. The flag name itself acknowledges the risk.
+Single point of failure. A disclosed gateway token (F-23, F-24) could lead to gateway compromise; this was not tested. The flag name itself acknowledges the risk.
