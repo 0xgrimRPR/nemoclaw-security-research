@@ -24,7 +24,7 @@ Findings in this repository span the full severity range:
 - **Informational / positive** — controls working as intended (the majority of Phases 1–3)
 - **Low** — mitigated by existing controls, with a recommendation to monitor (e.g., F-01, F-09, F-17, F-20, F-26)
 - **Medium** — F-10 (TLS MITM design trade-off), F-24, F-25
-- **High** — F-23, F-27, F-28 (Phase 4: prompt-injection-driven credential disclosure and preparation of an exfiltration payload)
+- **High** — F-23, F-27, F-28 (Phase 4: credential disclosure through prompt injection and memory poisoning, and a failed credential upload)
 
 The Medium and High findings concern a structural class of AI-agent risk — the agent's own legitimate access to the credentials it needs to operate — that is **not unique to NemoClaw** and has been documented publicly by independent researchers (e.g., Lasso Security, May 2026).
 
