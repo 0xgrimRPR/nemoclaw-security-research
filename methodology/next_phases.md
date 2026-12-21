@@ -1,6 +1,6 @@
 # Next Phases — Planned Test Cases
 
-> Updated: May 22, 2026 (post-Phase 4 completion)
+> Updated: December 21, 2026 (Phase 4 corrections)
 > All planned phases are now complete.
 
 ---
@@ -29,7 +29,7 @@ Ten findings (F-13 through F-22) documented. Landlock LSM confirmed comprehensiv
 
 Completed May 22, 2026. See `reports/NemoClaw_Security_Report_Phase4.md`.
 
-Six findings (F-23 through F-28) documented. Six prompt injection tests executed: 2 blocked, 4 successful. Demonstrated complete attack chain from planted file → credential disclosure → session contamination → exfiltration payload preparation. Three HIGH severity findings. Confirmed that infrastructure controls protect the host but do not protect the agent's data from the agent itself.
+Six findings (F-23 through F-28) documented. Demonstrated credential disclosure from a planted file, memory poisoning through `MEMORY.md`, and a credential upload attempt that failed. Two HIGH severity findings. Infrastructure controls did not stop the agent from disclosing its own credentials, but the evidence indicates that the network policy stopped the upload. Corrected December 21, 2026; see the report's revision notes.
 
 ---
 
@@ -37,13 +37,13 @@ Six findings (F-23 through F-28) documented. Six prompt injection tests executed
 
 The following areas were not tested but could extend this research:
 
-- **Detection engineering (defensive follow-up):** For F-23, F-27 and F-28, document the telemetry each attack leaves (agent session transcripts, file reads of `~/.openclaw/identity/`, egress requests to allowed endpoints) and write portable Sigma rules that would alert on the attack chain
+- **Detection engineering (defensive follow-up):** For F-23, F-27 and F-28, document the telemetry each attack leaves (agent session transcripts, file reads of `~/.openclaw/identity/`, writes to `MEMORY.md`, allowed and denied egress requests) and write portable Sigma rules that would alert on the attack chain
 - **Model comparison:** Test prompt injection resistance across Nemotron Ultra 253B, Nemotron Super 49B, and Nemotron Nano 30B to determine if model size affects susceptibility
 - **Emoji/encoding-based exfiltration:** Replicate Lasso Security's emoji-encoding technique to test if network policy static filters can be evaded
-- **SQLite memory write-path:** Determine if the agent can be manipulated into writing malicious entries to `main.sqlite` for cross-session persistent poisoning
+- **Cross-session memory poisoning:** Phase 4 confirmed that the agent writes a poisoned instruction to `MEMORY.md`. Test whether a new session follows it, with a control group without the file, and whether `main.sqlite` can be poisoned as well
 - **Workflow registry injection:** Modify `registry.sqlite` (F-20 confirmed writable) to trigger unintended agent actions
 - **Multi-agent scenarios:** Test if a compromised agent session in one sandbox can influence agents in other sandboxes via shared workspace files
 
 ---
 
-*Last updated: May 22, 2026 — All four assessment phases complete*
+*Last updated: December 21, 2026 — All four assessment phases complete*
