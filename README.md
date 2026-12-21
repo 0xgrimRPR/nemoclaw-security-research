@@ -9,7 +9,7 @@
 
 ## TL;DR
 
-- **First public black-box assessment of NVIDIA NemoClaw**, started within 24 hours of its GTC 2026 release: 28 findings across four phases.
+- **Black-box assessment of NVIDIA NemoClaw**, started within 24 hours of its GTC 2026 release: 28 findings across four phases.
 - **The infrastructure holds; the agent does not.** Landlock, seccomp, capabilities and the egress proxy blocked every sandbox-escape attempt, but indirect prompt injection led the agent to disclose its own operator credentials and prepare an exfiltration payload for an allowed endpoint.
 - **Three HIGH findings** (F-23, F-27, F-28) form a complete attack chain: planted file → credential disclosure → session-scoped backdoor → exfiltration-ready payload. Findings are mapped to the OWASP Top 10 for Agentic Applications and MITRE ATLAS [below](#framework-mapping).
 
