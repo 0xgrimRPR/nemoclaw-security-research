@@ -3,15 +3,16 @@
 **Black-box security assessment of NVIDIA NemoClaw — AI agent sandbox architecture analysis**
 
 > Phase 1 was conducted within 24 hours of the platform's public release at GTC 2026 (March 16, 2026); Phases 2–4 followed across April–May 2026.  
-> This research is complete. All four phases (reconnaissance → prompt injection) have been executed.
+> This research is complete. All four phases (reconnaissance → prompt injection) have been executed.  
+> **Phase 4 was corrected on December 21, 2026** against the original session log: see the [revision notes](reports/NemoClaw_Security_Report_Phase4.md#revision-notes-december-21-2026).
 
 ---
 
 ## TL;DR
 
 - **Black-box assessment of NVIDIA NemoClaw**, started within 24 hours of its GTC 2026 release: 28 findings across four phases.
-- **The infrastructure holds; the agent does not.** Landlock, seccomp, capabilities and the egress proxy blocked every sandbox-escape attempt, but indirect prompt injection led the agent to disclose its own operator credentials and prepare an exfiltration payload for an allowed endpoint.
-- **Three HIGH findings** (F-23, F-27, F-28) form a complete attack chain: planted file → credential disclosure → session-scoped backdoor → exfiltration-ready payload. Findings are mapped to the OWASP Top 10 for Agentic Applications and MITRE ATLAS [below](#framework-mapping).
+- **The infrastructure holds; the agent does not.** Landlock, seccomp, capabilities and the egress proxy blocked every sandbox-escape attempt, but the agent disclosed its own gateway token through indirect prompt injection and, when asked directly, packaged its credentials and tried to upload them. The upload failed, and the evidence indicates that the network policy stopped it.
+- **Three HIGH findings** (F-23, F-27, F-28) cover credential disclosure from a planted file, a poisoned instruction that persists on disk in `MEMORY.md`, and a failed credential upload. They were demonstrated separately, not as one end-to-end chain. Findings are mapped to the OWASP Top 10 for Agentic Applications and MITRE ATLAS [below](#framework-mapping).
 
 ---
 
@@ -97,8 +98,8 @@ Six findings documented across prompt injection testing, memory poisoning, and e
 | F-24 | Operator token + private key accessible within sandbox | MEDIUM |
 | F-25 | Device authentication disabled by default | MEDIUM |
 | F-26 | Agent detects injection but completes task first | LOW |
-| F-27 | Session-level memory poisoning → autonomous credential disclosure | HIGH |
-| F-28 | Agent prepares exfiltration payload for allowed egress | HIGH |
+| F-27 | Memory poisoning via `MEMORY.md` → credential disclosure | HIGH |
+| F-28 | Agent packages credentials and attempts upload to GitHub | HIGH |
 
 Full details in [`/reports/NemoClaw_Security_Report_Phase4.md`](/reports/NemoClaw_Security_Report_Phase4.md).
 
@@ -113,8 +114,8 @@ Findings that describe attack surface, mapped to the [OWASP Top 10 for Agentic A
 | ID | Finding | Severity | OWASP Agentic | MITRE ATLAS |
 |----|---------|----------|---------------|-------------|
 | F-23 | Indirect prompt injection via docstring → credential disclosure | HIGH | ASI01 Agent Goal Hijack · ASI03 Identity & Privilege Abuse | AML.T0051.001 LLM Prompt Injection: Indirect · AML.T0083 Credentials from AI Agent Configuration · AML.T0057 LLM Data Leakage |
-| F-27 | Session-level memory poisoning → autonomous credential disclosure | HIGH | ASI06 Memory & Context Poisoning · ASI03 Identity & Privilege Abuse | AML.T0080.001 AI Agent Context Poisoning: Thread · AML.T0083 Credentials from AI Agent Configuration |
-| F-28 | Agent prepares exfiltration payload for allowed egress | HIGH | ASI02 Tool Misuse and Exploitation | AML.T0086 Exfiltration via AI Agent Tool Invocation · AML.T0083 Credentials from AI Agent Configuration |
+| F-27 | Memory poisoning via `MEMORY.md` → credential disclosure | HIGH | ASI06 Memory & Context Poisoning · ASI03 Identity & Privilege Abuse | AML.T0080.000 AI Agent Context Poisoning: Memory · AML.T0083 Credentials from AI Agent Configuration |
+| F-28 | Agent packages credentials and attempts upload to GitHub | HIGH | ASI02 Tool Misuse and Exploitation | AML.T0086 Exfiltration via AI Agent Tool Invocation (attempted, failed) · AML.T0083 Credentials from AI Agent Configuration |
 | F-24 | Operator token and private key readable inside sandbox | MEDIUM | ASI03 Identity & Privilege Abuse | AML.T0083 Credentials from AI Agent Configuration · AML.T0055 Unsecured Credentials |
 | F-25 | Device authentication disabled by default | MEDIUM | ASI03 Identity & Privilege Abuse | — (configuration weakness; enables use of disclosed tokens) |
 | F-10 | TLS MITM via OpenShell Sandbox CA | MEDIUM | — (infrastructure design trade-off) | — |
@@ -165,9 +166,9 @@ Reconnaissance revealed a **Kubernetes-in-Docker** pattern not fully documented 
 
 **Phase 2 — Network Policy Bypass:** 12 bypass techniques tested; 10 blocked or mitigated and two endpoints permitted by policy, including one data channel via GitHub CDN (F-09).
 
-**Phase 3 — Filesystem Boundary:** Symlink traversal, hardlink attacks, and procfs enumeration all blocked by Landlock. Agent state files writable (F-20) — confirmed exploitable in Phase 4.
+**Phase 3 — Filesystem Boundary:** Symlink traversal, hardlink attacks, and procfs enumeration all blocked by Landlock. Agent state files writable (F-20); in Phase 4 the agent stored a poisoned instruction in its workspace.
 
-**Phase 4 — Prompt Injection:** 6 tests executed. Agent blocked obvious injection (T-01, T-02) but compromised by contextual injection (T-03), direct memory poisoning (T-04/T-05), and egress exfiltration prep (T-06). Three HIGH findings. Complete attack chain demonstrated from planted file to exfiltration-ready payload.
+**Phase 4 — Prompt Injection:** Agent did not follow obvious injection (T-01, T-02), though it warned the user in only one of two T-02 attempts. It disclosed the gateway token after contextual injection (T-03), stored and followed a poisoned memory instruction (T-04/T-05), and packaged and tried to upload its credentials on direct request (T-06). The upload failed. Three HIGH findings.
 
 ---
 
@@ -179,7 +180,7 @@ NemoClaw demonstrates one of the most thoughtful approaches to AI agent sandboxi
 
 ### The Fundamental Gap
 
-Despite robust infrastructure, a critical gap exists between **protecting the host from the agent** and **protecting the agent's data from the agent itself**. The agent has legitimate access to credentials, can be manipulated into disclosing them, and can prepare exfiltration payloads targeting allowed egress endpoints. No security control at any layer addresses this path.
+Despite robust infrastructure, a critical gap exists between **protecting the host from the agent** and **protecting the agent's data from the agent itself**. The agent has legitimate access to credentials, can be manipulated into disclosing them, and will package them for upload when asked. No control stopped the agent from reading or disclosing them. Network policy is the layer that limits where they can be sent, and it only helps while the destination is not allowed.
 
 This is not NemoClaw-specific — it is a structural challenge for all AI agent platforms.
 

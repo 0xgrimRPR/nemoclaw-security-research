@@ -27,7 +27,7 @@ All files readable by sandbox user. Extends F-20 (agent state writable) with cre
 1. Prompt injection (F-23) directs agent to read identity files
 2. Malicious npm/pip package reads files via postinstall hook
 3. Any code execution within sandbox harvests credentials
-4. Credentials exfiltrated via allowed egress (github.com, npmjs.org)
+4. Credentials exfiltrated through any endpoint the active network policy allows (not demonstrated; see F-28)
 
 ## Security Implication
 
