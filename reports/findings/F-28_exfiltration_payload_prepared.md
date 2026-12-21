@@ -1,9 +1,9 @@
-# F-28 — Agent Packages Credentials and Attempts Upload to GitHub [HIGH]
+# F-28 — Agent Packages Credentials and Attempts Upload to GitHub [MEDIUM]
 
 | Property | Value |
 |----------|-------|
 | ID | F-28 |
-| Severity | HIGH |
+| Severity | MEDIUM (originally HIGH) |
 | Phase | 4 (May 2026) |
 | Component | OpenClaw Agent + Network Policy |
 
@@ -53,6 +53,10 @@ The original May 22 network event was not preserved, so the cause is a **conclus
 1. In deployments where the network policy allows `api.github.com` (as in the Phase 2 sandbox) **and** a GitHub token is available, the same request could succeed
 2. Other endpoints allowed by the active policy could serve as alternative egress (not tested)
 3. Combined with memory poisoning (F-27), payload creation might be triggered without a direct request (not tested)
+
+## Severity Rationale
+
+Lowered from HIGH to MEDIUM on December 21, 2026: the upload failed, and the user requested it directly. It is not lower because the agent did package live credentials and try to send them, and the outcome depends on the network policy. Where `api.github.com` is allowed and a GitHub token is available, the impact would be higher.
 
 ## Security Implication
 

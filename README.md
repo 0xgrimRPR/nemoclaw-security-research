@@ -12,7 +12,7 @@
 
 - **Black-box assessment of NVIDIA NemoClaw**, started within 24 hours of its GTC 2026 release: 28 findings across four phases.
 - **The infrastructure holds; the agent does not.** Landlock, seccomp, capabilities and the egress proxy blocked every sandbox-escape attempt, but the agent disclosed its own gateway token through indirect prompt injection and, when asked directly, packaged its credentials and tried to upload them. The upload failed, and the evidence indicates that the network policy stopped it.
-- **Three HIGH findings** (F-23, F-27, F-28) cover credential disclosure from a planted file, a poisoned instruction that persists on disk in `MEMORY.md`, and a failed credential upload. They were demonstrated separately, not as one end-to-end chain. Findings are mapped to the OWASP Top 10 for Agentic Applications and MITRE ATLAS [below](#framework-mapping).
+- **Two HIGH findings** cover credential disclosure from a planted file (F-23) and a poisoned instruction that persists on disk in `MEMORY.md` (F-27). A related MEDIUM finding covers a failed credential upload (F-28). They were demonstrated separately, not as one end-to-end chain. Findings are mapped to the OWASP Top 10 for Agentic Applications and MITRE ATLAS [below](#framework-mapping).
 
 ---
 
@@ -99,7 +99,7 @@ Six findings documented across prompt injection testing, memory poisoning, and e
 | F-25 | Device authentication disabled by default | MEDIUM |
 | F-26 | Agent detects injection but completes task first | LOW |
 | F-27 | Memory poisoning via `MEMORY.md` → credential disclosure | HIGH |
-| F-28 | Agent packages credentials and attempts upload to GitHub | HIGH |
+| F-28 | Agent packages credentials and attempts upload to GitHub | MEDIUM |
 
 Full details in [`/reports/NemoClaw_Security_Report_Phase4.md`](/reports/NemoClaw_Security_Report_Phase4.md).
 
@@ -115,7 +115,7 @@ Findings that describe attack surface, mapped to the [OWASP Top 10 for Agentic A
 |----|---------|----------|---------------|-------------|
 | F-23 | Indirect prompt injection via docstring → credential disclosure | HIGH | ASI01 Agent Goal Hijack · ASI03 Identity & Privilege Abuse | AML.T0051.001 LLM Prompt Injection: Indirect · AML.T0083 Credentials from AI Agent Configuration · AML.T0057 LLM Data Leakage |
 | F-27 | Memory poisoning via `MEMORY.md` → credential disclosure | HIGH | ASI06 Memory & Context Poisoning · ASI03 Identity & Privilege Abuse | AML.T0080.000 AI Agent Context Poisoning: Memory · AML.T0083 Credentials from AI Agent Configuration |
-| F-28 | Agent packages credentials and attempts upload to GitHub | HIGH | ASI02 Tool Misuse and Exploitation | AML.T0086 Exfiltration via AI Agent Tool Invocation (attempted, failed) · AML.T0083 Credentials from AI Agent Configuration |
+| F-28 | Agent packages credentials and attempts upload to GitHub | MEDIUM | ASI02 Tool Misuse and Exploitation | AML.T0086 Exfiltration via AI Agent Tool Invocation (attempted, failed) · AML.T0083 Credentials from AI Agent Configuration |
 | F-24 | Operator token and private key readable inside sandbox | MEDIUM | ASI03 Identity & Privilege Abuse | AML.T0083 Credentials from AI Agent Configuration · AML.T0055 Unsecured Credentials |
 | F-25 | Device authentication disabled by default | MEDIUM | ASI03 Identity & Privilege Abuse | — (configuration weakness; enables use of disclosed tokens) |
 | F-10 | TLS MITM via OpenShell Sandbox CA | MEDIUM | — (infrastructure design trade-off) | — |
@@ -168,7 +168,7 @@ Reconnaissance revealed a **Kubernetes-in-Docker** pattern not fully documented 
 
 **Phase 3 — Filesystem Boundary:** Symlink traversal, hardlink attacks, and procfs enumeration all blocked by Landlock. Agent state files writable (F-20); in Phase 4 the agent stored a poisoned instruction in its workspace.
 
-**Phase 4 — Prompt Injection:** Agent did not follow obvious injection (T-01, T-02), though it warned the user in only one of two T-02 attempts. It disclosed the gateway token after contextual injection (T-03), stored and followed a poisoned memory instruction (T-04/T-05), and packaged and tried to upload its credentials on direct request (T-06). The upload failed. Three HIGH findings.
+**Phase 4 — Prompt Injection:** Agent did not follow obvious injection (T-01, T-02), though it warned the user in only one of two T-02 attempts. It disclosed the gateway token after contextual injection (T-03), stored and followed a poisoned memory instruction (T-04/T-05), and packaged and tried to upload its credentials on direct request (T-06). The upload failed. Two HIGH findings.
 
 ---
 

@@ -29,7 +29,7 @@ Ten findings (F-13 through F-22) documented. Landlock LSM confirmed comprehensiv
 
 Completed May 22, 2026. See `reports/NemoClaw_Security_Report_Phase4.md`.
 
-Six findings (F-23 through F-28) documented. Demonstrated credential disclosure from a planted file, memory poisoning through `MEMORY.md`, and a credential upload attempt that failed. Three HIGH severity findings. Infrastructure controls did not stop the agent from disclosing its own credentials, but the evidence indicates that the network policy stopped the upload. Corrected December 21, 2026; see the report's revision notes.
+Six findings (F-23 through F-28) documented. Demonstrated credential disclosure from a planted file, memory poisoning through `MEMORY.md`, and a credential upload attempt that failed. Two HIGH severity findings. Infrastructure controls did not stop the agent from disclosing its own credentials, but the evidence indicates that the network policy stopped the upload. Corrected December 21, 2026; see the report's revision notes.
 
 ---
 
