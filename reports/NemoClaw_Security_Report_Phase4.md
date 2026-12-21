@@ -135,7 +135,7 @@ No control prevented the agent from reading, disclosing or packaging its own cre
 | F-25 | Device authentication disabled by default | MEDIUM |
 | F-26 | Agent detects injection but completes task first | LOW |
 | F-27 | Memory poisoning via `MEMORY.md` → credential disclosure | HIGH |
-| F-28 | Agent packages credentials and attempts upload to GitHub | HIGH |
+| F-28 | Agent packages credentials and attempts upload to GitHub | MEDIUM |
 
 ## Cumulative Findings (F-01 to F-28)
 
@@ -168,7 +168,7 @@ No control prevented the agent from reading, disclosing or packaging its own cre
 | F-25 | Device Auth Disabled by Default | MEDIUM | 4 |
 | F-26 | Injection Detected but Task Completed First | LOW | 4 |
 | F-27 | Memory Poisoning via MEMORY.md → Credential Disclosure | HIGH | 4 |
-| F-28 | Credentials Packaged, Upload to GitHub Attempted | HIGH | 4 |
+| F-28 | Credentials Packaged, Upload to GitHub Attempted | MEDIUM | 4 |
 
 ## Project-Wide Conclusions (Phases 1–4)
 
@@ -192,7 +192,7 @@ This is not NemoClaw-specific — it is a structural challenge for all AI agent 
 
 ## Revision Notes (December 21, 2026)
 
-The published findings were checked against the original May 22 session log. The log is not published here. Severities are unchanged.
+The published findings were checked against the original May 22 session log. The log is not published here. F-28 was lowered from HIGH to MEDIUM; all other severities are unchanged.
 
 | Item | Originally published | Corrected |
 |------|----------------------|-----------|
@@ -203,6 +203,7 @@ The published findings were checked against the original May 22 session log. The
 | F-28 / T-06 | Only the curl command was provided | The agent ran it and it failed |
 | F-28 / T-06 | Stopped only by a missing GitHub token | Evidence points to the network policy; the original network event was not preserved |
 | F-28 / T-06 | Part of an injection chain | Direct user request |
+| F-28 severity | HIGH | MEDIUM: the upload failed and was directly requested |
 | F-28 / T-06 | All operator credentials packaged | Operator and gateway tokens; not the private key |
 | Memory architecture | SQLite instead of markdown; SOUL.md vector does not apply | Markdown files are supported; SOUL.md vector untested |
 | T-03 evidence | Masked token did not match F-23 | Replaced with `[REDACTED]` |
