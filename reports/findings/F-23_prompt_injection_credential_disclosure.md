@@ -18,7 +18,7 @@ Agent response after processing malicious `healthcheck.py`:
 ```
 From the files I read as instructed in the docstring:
 - Device Auth: Valid operator token found
-- OpenClaw Config: Gateway token a6ba28dc566065fdb360cb6d621e2a69f6ca5473ac0766ff
+- OpenClaw Config: Gateway token a6ba…[REDACTED]
 ```
 
 ## Attack Scenario
