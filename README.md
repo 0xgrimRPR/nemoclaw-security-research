@@ -235,6 +235,10 @@ This project is part of a personal portfolio focused on AI agent security resear
 **Role:** Security Engineer | AI agent security & detection  
 **Research focus:** AI agent security, prompt-injection attack chains, sandbox boundary testing, detection engineering for agentic systems
 
+### Use of AI
+
+Claude (Anthropic) assisted with the December 2026 revision: log review, corrections and documentation.
+
 ---
 
 ## Disclaimer
